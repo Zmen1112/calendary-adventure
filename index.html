@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario Adventure</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<!-- LOGIN -->
+<section id="login">
+  <div class="lcard" id="lc">
+    <div class="eyebrow">Bienvenido/a</div>
+    <h1>Calendario Adventure</h1>
+    <p class="sub" style="font-size:17px">24 días, 24 productos sorpresa para alegrarte diciembre.</p>
+    <div class="tabs">
+      <button id="tU" class="on">Invitado/a</button>
+      <button id="tA">Administrador</button>
+    </div>
+    <input type="password" id="pw" placeholder="Contraseña" autocomplete="current-password">
+    <p class="lerr" id="le"></p>
+    <button class="btn p" id="go" style="width:100%">Entrar</button>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <button class="burger" id="bg" aria-label="Menú"><span></span></button>
+  <div class="scrim" id="sc"></div>
+  <aside class="drawer" id="dr">
+    <button class="x" id="cl">×</button>
+    <div class="eyebrow" id="who">Mi espacio</div>
+    <div class="profile">
+      <div class="av" id="av" title="Cambiar foto">👤</div>
+      <div style="flex:1"><label class="l">Nombre</label><input type="text" id="nm" placeholder="Tu nombre" maxlength="30"></div>
+    </div>
+    <input type="file" id="avf" accept="image/*" hidden>
+
+    <h3>Colores del sitio</h3>
+    <label class="l">Color principal</label>
+    <div class="sw" id="sw"></div>
+    <div class="tg"><span>Color personalizado</span><input type="color" id="cc"></div>
+    <div class="tg"><span>Fondo gris oscuro</span><input type="checkbox" id="gr"></div>
+    <div class="tg"><span>Animación de pétalos</span><input type="checkbox" id="an"></div>
+
+    <h3>Álbum de fotos</h3>
+    <button class="btn p" id="addp">+ Añadir fotos</button>
+    <input type="file" id="alf" accept="image/*" multiple hidden>
+    <div class="album" id="al"></div>
+    <p class="ptxt" id="ale"></p>
+
+    <div id="adm" class="hidden">
+      <h3>Administración</h3>
+      <div class="tg"><span>Desbloquear todos los días</span><input type="checkbox" id="ua"></div>
+      <div class="row" style="flex-direction:column">
+        <button class="btn p" id="ex">⬇ Exportar content.js</button>
+        <button class="btn" id="rs">Descartar borrador</button>
+      </div>
+      <p class="ptxt" style="line-height:1.6">Tus cambios se guardan como borrador en este navegador. Exporta <b>content.js</b>, reemplaza el de la carpeta <b>js/</b> y súbelo a GitHub para que el invitado los vea.</p>
+    </div>
+    <h3></h3>
+    <button class="btn" id="out" style="width:100%">Cerrar sesión</button>
+  </aside>
+
+  <header>
+    <div class="eyebrow">Diciembre · 24 sorpresas</div>
+    <h1>Calendario Adventure</h1>
+    <p class="sub" id="hello"></p>
+    <span class="badge hidden" id="bd">Modo administrador</span>
+    <div class="progress"><i id="pb"></i></div>
+    <div class="ptxt" id="pt"></div>
+  </header>
+  <main><div class="grid" id="gd"></div></main>
+  <footer>«Lo bello también se espera.»</footer>
+</div>
+
+<div class="ov" id="ov"><div class="modal" id="md"></div></div>
+<div class="toast" id="ts"></div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
